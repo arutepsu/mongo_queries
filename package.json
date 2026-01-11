@@ -1,0 +1,21 @@
+{
+  "name": "mongo-queries",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+  "mongo:start": "docker run --name mongo-local -p 27017:27017 -v \"%cd%\\scripts:/scripts\" -d mongo:7 || exit 0",
+  "mongo:stop": "docker stop mongo-local || exit 0",
+  "mongo:rm": "docker rm -f mongo-local || exit 0",
+
+  "db:create": "docker exec mongo-local mongosh datenbanken_test /scripts/create_db.js",
+  "db:queries": "docker exec mongo-local mongosh datenbanken_test /scripts/run_queries.js",
+
+  "db:reset": "npm run mongo:rm && npm run mongo:start && timeout /t 3 > nul",
+  "db:run": "npm run db:create && npm run db:queries"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
